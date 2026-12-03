@@ -1,0 +1,690 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Agustina Lopez</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=DM+Mono:wght@400;500&family=Instrument+Sans:wght@400..700&display=swap">
+<style>
+/* Layout: centered hero with arch-shaped pastel tiles (one per product area), dark ticker band,
+   hairline company grid, then rounded bento cards for experience, toolkit, education; gradient contact close. */
+:root{
+  --font-display:"Bricolage Grotesque","Arial Black",system-ui,sans-serif;
+  --font-body:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-mono:"DM Mono",ui-monospace,Menlo,Consolas,monospace;
+
+  --bg:#F1F0F3; --surface:#FFFFFF; --fg:#121116; --muted:#5C5967;
+  --line:rgba(18,17,22,.12); --line-strong:rgba(18,17,22,.3);
+  --ink:#121116; --on-ink:#F7F6F9;
+  --feat-bg:#121116; --feat-fg:#F3F1F7; --feat-muted:#B9B5C6;
+  --accent:#FF8A3D; --on-accent:#17141C;
+  --p-blue:#BCD0FF; --p-green:#BFE2C6; --p-pink:#F6BDD7; --p-lilac:#CDBBFF; --p-peach:#FFD2AE;
+  --g1:rgba(168,140,255,.45); --g2:rgba(255,178,140,.5); --g3:rgba(150,190,255,.45);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0E0D12; --surface:#17161D; --fg:#F3F1F7; --muted:#A8A4B6;
+    --line:rgba(243,241,247,.14); --line-strong:rgba(243,241,247,.32);
+    --ink:#F3F1F7; --on-ink:#0E0D12;
+    --feat-bg:#27214D; --feat-fg:#F3F1F7; --feat-muted:#C2BCDF;
+    --p-blue:#2B3C73; --p-green:#244A33; --p-pink:#6A2B4C; --p-lilac:#43317C; --p-peach:#7A4220;
+    --g1:rgba(110,80,220,.4); --g2:rgba(255,120,60,.22); --g3:rgba(60,110,230,.3);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0E0D12; --surface:#17161D; --fg:#F3F1F7; --muted:#A8A4B6;
+  --line:rgba(243,241,247,.14); --line-strong:rgba(243,241,247,.32);
+  --ink:#F3F1F7; --on-ink:#0E0D12;
+  --feat-bg:#27214D; --feat-fg:#F3F1F7; --feat-muted:#C2BCDF;
+  --p-blue:#2B3C73; --p-green:#244A33; --p-pink:#6A2B4C; --p-lilac:#43317C; --p-peach:#7A4220;
+  --g1:rgba(110,80,220,.4); --g2:rgba(255,120,60,.22); --g3:rgba(60,110,230,.3);
+  color-scheme:dark;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 1rem/1.6 var(--font-body);-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:40;background:var(--bg)}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:2px solid var(--fg);outline-offset:3px}
+.wrap{width:100%;max-width:1200px;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+/* language switch: spanish by default */
+.en{display:none}
+html[data-lang="en"] .es{display:none}
+html[data-lang="en"] .en{display:inline}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:.55rem;padding:.8rem 1.35rem;border-radius:999px;border:1px solid transparent;font:600 .95rem/1 var(--font-body);text-decoration:none;cursor:pointer;white-space:nowrap}
+.btn-ink{background:var(--ink);color:var(--on-ink)}
+.btn-ghost{background:transparent;color:var(--fg);border-color:var(--line-strong)}
+.btn:hover{transform:translateY(-1px)}
+.btn{transition:transform .2s}
+
+/* nav */
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:color-mix(in srgb,var(--bg) 84%,transparent);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px}
+.brand{display:flex;align-items:center;gap:10px;font:700 1.02rem/1 var(--font-display);text-decoration:none;white-space:nowrap}
+.brand-mark{width:24px;height:30px;border-radius:999px 999px 7px 7px;background:var(--accent)}
+.links{display:flex;gap:28px;list-style:none;margin:0;padding:0}
+.links a{text-decoration:none;font-size:.92rem;font-weight:500}
+.links a:hover{text-decoration:underline;text-underline-offset:5px}
+.nav-right{display:flex;align-items:center;gap:10px}
+.lang{display:inline-flex;padding:3px;border-radius:999px;border:1px solid var(--line-strong);background:var(--surface)}
+.lang button{border:0;background:transparent;color:var(--fg);padding:.55rem .8rem;border-radius:999px;font:500 .78rem/1 var(--font-mono);letter-spacing:.06em;cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--ink);color:var(--on-ink)}
+.nav .btn{padding:.65rem 1.1rem}
+
+/* hero */
+.hero{padding-block:clamp(44px,7vw,92px) clamp(52px,7vw,100px);background:radial-gradient(65% 55% at 50% 100%,var(--g1),transparent 72%)}
+.hero .wrap{display:flex;flex-direction:column;align-items:center;text-align:center}
+.kicker{display:inline-flex;align-items:center;gap:.6rem;padding:.45rem .95rem;border-radius:999px;background:var(--surface);border:1px solid var(--line);font:500 .78rem/1.2 var(--font-mono);letter-spacing:.03em}
+.kicker i{flex:none;width:8px;height:8px;border-radius:50%;background:var(--accent)}
+h1{margin:1.4rem 0 0;max-width:16ch;font:800 clamp(2.5rem,7.4vw,5.4rem)/1.02 var(--font-display);letter-spacing:-.03em;text-wrap:balance}
+h1 em{font-style:normal;background:linear-gradient(transparent 64%,var(--p-peach) 64%)}
+.lede{max-width:60ch;margin:1.5rem 0 0;color:var(--muted);font-size:clamp(1rem,1.5vw,1.18rem)}
+.cta-row{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:1.9rem}
+
+.stat{display:inline-flex;align-items:center;gap:clamp(14px,2.4vw,26px);margin-top:1.8rem;padding:12px clamp(24px,3.6vw,42px) 12px clamp(22px,3.2vw,34px);border-radius:999px;background:var(--accent);color:var(--on-accent);text-align:left}
+.stat b{font:800 clamp(3.4rem,10vw,6.4rem)/.9 var(--font-display);letter-spacing:-.05em}
+.stat .t{font:700 clamp(1.05rem,2.4vw,1.55rem)/1.12 var(--font-display);letter-spacing:-.02em}
+.prod-cap{margin-top:clamp(40px,6vw,72px);margin-bottom:0}
+.arches{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:14px;margin-top:24px}
+.arch{width:clamp(112px,17vw,176px);min-height:var(--h);padding:18px 16px 20px;border-radius:999px 999px 28px 28px;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;text-align:left;transform:rotate(var(--r));transition:transform .35s cubic-bezier(.2,.8,.2,1);color:var(--fg)}
+.arch:hover{transform:rotate(0) translateY(-8px)}
+.arch.main{width:clamp(150px,22vw,236px);background:var(--accent);color:var(--on-accent)}
+.a-sub{font:400 .8rem/1.3 var(--font-body);opacity:.85}
+.a-lbl{font:500 .72rem/1.2 var(--font-mono);letter-spacing:.06em;text-transform:uppercase;opacity:.75}
+.a-word{font:700 clamp(1.05rem,1.9vw,1.45rem)/1.08 var(--font-display);letter-spacing:-.02em}
+
+.tone-blue{background:var(--p-blue)} .tone-green{background:var(--p-green)} .tone-pink{background:var(--p-pink)}
+.tone-lilac{background:var(--p-lilac)} .tone-peach{background:var(--p-peach)}
+
+/* ticker */
+.band{background:var(--feat-bg);color:var(--feat-fg);overflow:hidden;padding-block:18px}
+.track{display:flex;width:max-content;animation:slide 52s linear infinite}
+.track ul{display:flex;list-style:none;margin:0;padding:0}
+.track li{display:flex;align-items:center;white-space:nowrap;font:600 1.15rem/1 var(--font-display)}
+.track li::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent);margin-inline:28px}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* companies */
+.cos{padding-top:clamp(44px,6vw,76px)}
+.cap{margin:0 0 20px;text-align:center;font:500 .78rem/1.3 var(--font-mono);letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.co-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line);border-radius:28px;overflow:hidden;background:var(--surface)}
+.co-cell{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:132px;padding:26px 18px;text-align:center;border-right:1px solid var(--line);min-width:0}
+.co-cell:last-child{border-right:0}
+.wordmark{font:700 clamp(1.05rem,1.9vw,1.4rem)/1.12 var(--font-display);letter-spacing:-.02em;overflow-wrap:anywhere}
+.co-logo{max-height:46px;max-width:80%;object-fit:contain}
+.meta{margin:0;font:400 .78rem/1.35 var(--font-mono);color:var(--muted)}
+
+/* sections */
+.block{padding-block:clamp(56px,8vw,108px) 0}
+.head{display:flex;flex-direction:column;align-items:flex-start;gap:14px;max-width:760px;margin-bottom:clamp(26px,4vw,46px)}
+.pill{display:inline-block;padding:.38rem .85rem;border-radius:999px;border:1px solid var(--line-strong);font:500 .75rem/1.2 var(--font-mono);letter-spacing:.07em;text-transform:uppercase}
+h2{margin:0;font:800 clamp(2rem,5vw,3.4rem)/1.04 var(--font-display);letter-spacing:-.028em;text-wrap:balance}
+.head p{margin:0;max-width:56ch;color:var(--muted);font-size:1.1rem}
+[id]{scroll-margin-top:84px}
+
+/* experience */
+.roles{display:grid;gap:16px}
+.role{display:grid;grid-template-columns:minmax(0,270px) minmax(0,1fr);gap:clamp(20px,4vw,52px);padding:clamp(22px,3.2vw,38px);border-radius:28px;background:var(--surface);border:1px solid var(--line)}
+.role.current{background:var(--feat-bg);color:var(--feat-fg);border-color:transparent}
+.role.current .meta{color:var(--feat-muted)}
+.role-side{display:flex;flex-direction:column;gap:16px;align-items:flex-start;min-width:0}
+.badge{display:grid;place-items:center;width:54px;height:54px;border-radius:50%;font:700 1.05rem/1 var(--font-display);color:var(--fg);overflow:hidden}
+.badge img{width:100%;height:100%;object-fit:contain;background:#fff}
+.co-name{margin:0 0 4px;font:700 1.2rem/1.2 var(--font-display);letter-spacing:-.015em}
+.role-side .meta + .meta{margin-top:2px}
+.when{font-weight:500}
+.role-main{min-width:0}
+.role-top{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px}
+.step:only-child .role-top{margin-bottom:18px}
+.step > .meta{margin:0 0 14px}
+.flags{margin-right:6px;font-size:1.1rem;vertical-align:-1px}
+.promo{display:flex;align-items:center;gap:14px;margin:26px 0}
+.promo::before,.promo::after{content:"";flex:1;height:1px;background:color-mix(in srgb,currentColor 24%,transparent)}
+.promo span{padding:.35rem .8rem;border-radius:999px;background:var(--p-green);color:var(--fg);font:500 .74rem/1.2 var(--font-mono);letter-spacing:.06em;text-transform:uppercase}
+.role h3{margin:0;font:700 clamp(1.3rem,2.3vw,1.7rem)/1.15 var(--font-display);letter-spacing:-.02em}
+.now{padding:.3rem .7rem;border-radius:999px;background:var(--accent);color:var(--on-accent);font:500 .72rem/1.2 var(--font-mono);letter-spacing:.06em;text-transform:uppercase}
+.role ul{display:grid;gap:12px;margin:0;padding:0;list-style:none}
+.role li{position:relative;padding-left:24px}
+.role li::before{content:"";position:absolute;left:0;top:.6em;width:8px;height:8px;border-radius:50%;background:var(--accent)}
+
+/* initiatives */
+.head-row{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:clamp(26px,4vw,46px)}
+.head-row .head{margin-bottom:0}
+.arrows{display:flex;gap:8px}
+.arrow{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;border:1px solid var(--line-strong);background:transparent;color:var(--fg);cursor:pointer}
+.arrow:hover{background:var(--ink);color:var(--on-ink)}
+.cards{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:14px;scrollbar-width:thin}
+.init{flex:0 0 min(88%,400px);min-width:0;scroll-snap-align:start;display:flex;flex-direction:column;gap:20px;padding:14px 14px 26px;border-radius:28px;background:var(--surface);border:1px solid var(--line)}
+.shot{display:grid;place-items:center;height:272px;padding:20px;border-radius:22px;overflow:hidden;color:var(--fg)}
+.shot img{max-width:100%;max-height:100%;object-fit:contain;border-radius:14px}
+.phone{display:flex;flex-direction:column;gap:10px;width:118px;height:228px;padding:24px 14px 16px;border-radius:26px;background:var(--surface);border:1px solid var(--line-strong);transform:rotate(-4deg);box-shadow:0 18px 40px -18px rgba(0,0,0,.35)}
+.phone i{display:block;height:9px;border-radius:99px;background:var(--line-strong)}
+.phone i.short{width:60%}
+.phone b{margin-top:auto;height:30px;border-radius:99px;background:var(--ink)}
+.init-body{display:flex;flex-direction:column;gap:14px;padding-inline:10px;min-width:0}
+.init-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.co-chip{display:inline-flex;align-items:center;gap:8px;padding:.25rem .85rem .25rem .3rem;border-radius:999px;border:1px solid var(--line-strong);font:600 .85rem/1 var(--font-body)}
+.co-chip .badge{width:26px;height:26px;font-size:.62rem}
+.tag{padding:.4rem .75rem;border-radius:999px;background:color-mix(in srgb,currentColor 8%,transparent);font:500 .72rem/1.2 var(--font-mono);letter-spacing:.05em;text-transform:uppercase}
+.init h3{margin:0;font:700 1.35rem/1.15 var(--font-display);letter-spacing:-.02em;text-wrap:balance}
+.ps{display:grid;gap:4px}
+.ps .lbl{margin:0;font:500 .72rem/1.2 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.ps p:not(.lbl){margin:0;font-size:.97rem}
+.ps.sol{padding-top:14px;border-top:1px solid var(--line)}
+
+/* bento */
+.bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
+.tile{display:flex;flex-direction:column;gap:18px;min-width:0;padding:clamp(22px,3vw,34px);border-radius:28px;color:var(--fg)}
+.tile.surface{background:var(--surface);border:1px solid var(--line)}
+.tile.feat{background:var(--feat-bg);color:var(--feat-fg)}
+.tile h3{margin:0;font:700 clamp(1.35rem,2.2vw,1.7rem)/1.1 var(--font-display);letter-spacing:-.02em}
+.tile p{margin:0}
+.tile .sub{color:color-mix(in srgb,currentColor 76%,transparent)}
+.s7{grid-column:span 7}.s5{grid-column:span 5}.s12{grid-column:span 12}.s4{grid-column:span 4}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.chips li{padding:.45rem .9rem;border-radius:999px;background:color-mix(in srgb,currentColor 9%,transparent);border:1px solid color-mix(in srgb,currentColor 22%,transparent);font-weight:500;font-size:.95rem}
+
+.years{font:500 .9rem/1 var(--font-mono);letter-spacing:.05em}
+.big{font:800 clamp(2.2rem,4vw,3.1rem)/1 var(--font-display);letter-spacing:-.03em}
+.certs{margin:0;padding:0;list-style:none;display:grid}
+.certs li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid color-mix(in srgb,currentColor 22%,transparent)}
+.certs li:first-child{border-top:0;padding-top:0}
+.certs b{display:block;font-weight:600}
+.certs small{display:block;color:color-mix(in srgb,currentColor 72%,transparent)}
+.lang-row{display:grid;gap:8px;padding-top:14px;border-top:1px solid color-mix(in srgb,currentColor 22%,transparent)}
+.lang-row:first-of-type{border-top:0;padding-top:0}
+.lang-row b{font:700 1.15rem/1.2 var(--font-display)}
+.lvl{display:flex;align-items:center;gap:4px}
+.lvl i{width:26px;height:8px;border-radius:99px;background:color-mix(in srgb,currentColor 20%,transparent)}
+.lvl i.on{background:currentColor}
+.lvl span{margin-left:8px;font:500 .8rem/1 var(--font-mono)}
+
+/* contact */
+.contact{margin-top:clamp(56px,8vw,108px);padding-block:clamp(64px,9vw,120px) clamp(36px,5vw,56px);background:radial-gradient(70% 70% at 12% 100%,var(--g1),transparent 70%),radial-gradient(60% 70% at 92% 100%,var(--g2),transparent 70%),radial-gradient(50% 60% at 60% 0%,var(--g3),transparent 70%),var(--bg)}
+.contact h2{font-size:clamp(2.4rem,7vw,5rem);max-width:12ch}
+.contact .head p{max-width:50ch}
+.c-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.c-card{display:flex;flex-direction:column;align-items:flex-start;gap:10px;min-width:0;padding:22px;border-radius:24px;background:var(--surface);border:1px solid var(--line)}
+.c-card .lbl{font:500 .74rem/1.2 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.c-card .val{font:600 1.15rem/1.3 var(--font-display);overflow-wrap:anywhere;text-decoration:none}
+.copy{margin-top:auto;padding:.5rem .95rem;border-radius:999px;border:1px solid var(--line-strong);background:transparent;color:var(--fg);font:500 .85rem/1 var(--font-body);cursor:pointer}
+.copy:hover{background:var(--ink);color:var(--on-ink)}
+.foot{margin-top:clamp(44px,6vw,72px);padding-top:22px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px;font:400 .82rem/1.4 var(--font-mono);color:var(--muted)}
+
+.toast{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translate(-50%,16px);max-width:calc(100vw - 32px);padding:.7rem 1.1rem;border-radius:999px;background:var(--ink);color:var(--on-ink);font-size:.9rem;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:50;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:860px){
+  .links{display:none}
+  .bento>*{grid-column:1/-1}
+  .role{grid-template-columns:minmax(0,1fr)}
+  .role-side{flex-direction:row;align-items:center}
+}
+@media (max-width:760px){
+  .co-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .co-cell:nth-child(2n){border-right:0}
+  .co-cell:nth-child(-n+2){border-bottom:1px solid var(--line)}
+}
+@media (max-width:520px){
+  .nav .btn{display:none}
+  .brand span{font-size:.95rem}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .track{animation:none;width:auto}
+  .band{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+  .track ul{flex-wrap:wrap;row-gap:10px}
+  .track .dup{display:none}
+  .arch,.btn,.toast{transition:none}
+}
+</style>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Agustina Lopez"><i class="brand-mark" aria-hidden="true"></i><span>Agustina Lopez</span></a>
+    <ul class="links">
+      <li><a href="#experience"><span class="es">Experiencia</span><span class="en">Experience</span></a></li>
+      <li><a href="#initiatives"><span class="es">Iniciativas</span><span class="en">Initiatives</span></a></li>
+      <li><a href="#toolkit"><span class="es">Herramientas</span><span class="en">Toolkit</span></a></li>
+      <li><a href="#education"><span class="es">Formación</span><span class="en">Education</span></a></li>
+      <li><a href="#contact"><span class="es">Contacto</span><span class="en">Contact</span></a></li>
+    </ul>
+    <div class="nav-right">
+      <div class="lang" role="group" aria-label="Idioma / Language">
+        <button type="button" data-l="es" aria-pressed="true">ES</button>
+        <button type="button" data-l="en" aria-pressed="false">EN</button>
+      </div>
+      <a class="btn btn-ink" href="#contact"><span class="es">Contacto</span><span class="en">Contact</span></a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <p class="kicker"><i aria-hidden="true"></i>Agustina Lopez · Product Analyst &amp; Product Owner</p>
+      <h1>
+        <span class="es">Convierto datos en <em>decisiones</em> de producto.</span>
+        <span class="en">I turn data into <em>product decisions</em>.</span>
+      </h1>
+      <p class="lede">
+        <span class="es">Ingeniera en Informática especializada en Product Management y análisis de datos. Apasionada por la tecnología y la innovación, busco formar parte de proyectos desafiantes donde pueda potenciar mis habilidades analíticas y contribuir al crecimiento del negocio.</span>
+        <span class="en">Computer Engineer specializing in Product Management and data analysis. Passionate about technology and innovation, I am looking to join challenging projects where I can enhance my analytical skills and contribute to business growth.</span>
+      </p>
+      <div class="stat">
+        <b><span class="es">2,5</span><span class="en">2.5</span></b>
+        <span class="t"><span class="es">años de<br>experiencia</span><span class="en">years of<br>experience</span></span>
+      </div>
+      <div class="cta-row">
+        <a class="btn btn-ink" href="#experience"><span class="es">Ver experiencia</span><span class="en">See experience</span>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="btn btn-ghost" href="#contact"><span class="es">Contacto</span><span class="en">Contact</span></a>
+      </div>
+
+      <p class="cap prod-cap"><span class="es">Productos en los que trabajé</span><span class="en">Products I have worked on</span></p>
+      <div class="arches" aria-hidden="true">
+        <div class="arch tone-blue" style="--r:-7deg;--h:clamp(150px,21vw,212px)"><span class="a-lbl">ueno bank</span><span class="a-word">QR PIX</span></div>
+        <div class="arch tone-green" style="--r:5deg;--h:clamp(176px,25vw,252px)"><span class="a-lbl">ueno bank</span><span class="a-word">QR PY</span></div>
+        <div class="arch main" style="--r:-2deg;--h:clamp(214px,31vw,312px)"><span class="a-lbl">ueno bank</span><span class="a-word">NFC</span><span class="a-sub">Google Wallet, Apple Pay <span class="es">y</span><span class="en">&amp;</span> ueno Pay</span></div>
+        <div class="arch tone-pink" style="--r:6deg;--h:clamp(170px,24vw,240px)"><span class="a-lbl">NaranjaX</span><span class="a-word">KYC</span></div>
+        <div class="arch tone-peach" style="--r:-6deg;--h:clamp(142px,20vw,200px)"><span class="a-lbl">NaranjaX</span><span class="a-word">Login &amp; Signup</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="band" aria-label="Discovery, Delivery, Go-to-Market, Roadmap, KRs, PRDs">
+    <div class="track">
+      <ul>
+        <li>Discovery</li>
+        <li>Delivery</li>
+        <li>Go-to-Market</li>
+        <li>Roadmap</li>
+        <li>KRs</li>
+        <li>PRDs</li>
+        <li><span class="es">Planificación de sprints</span><span class="en">Sprint planning</span></li>
+        <li><span class="es">Medición de eventos</span><span class="en">Event tracking</span></li>
+        <li><span class="es">Tableros</span><span class="en">Dashboards</span></li>
+        <li>Journeys</li>
+      </ul>
+    </div>
+  </div>
+
+  <section class="cos">
+    <div class="wrap">
+      <p class="cap"><span class="es">Equipos donde trabajé</span><span class="en">Teams I have worked with</span></p>
+      <div class="co-grid" id="co-grid"></div>
+    </div>
+  </section>
+
+  <section class="block" id="experience">
+    <div class="wrap">
+      <div class="head">
+        <span class="pill"><span class="es">4 empresas · 5 posiciones</span><span class="en">4 companies · 5 roles</span></span>
+        <h2><span class="es">Experiencia</span><span class="en">Experience</span></h2>
+        <p><span class="es">De pasante de datos a Product Analyst SSR.</span><span class="en">From data intern to Product Analyst SSR.</span></p>
+      </div>
+      <div class="roles" id="roles"></div>
+    </div>
+  </section>
+
+  <section class="block" id="initiatives">
+    <div class="wrap">
+      <div class="head-row">
+        <div class="head">
+          <span class="pill"><span class="es">5 iniciativas</span><span class="en">5 initiatives</span></span>
+          <h2><span class="es">Iniciativas</span><span class="en">Initiatives</span></h2>
+          <p><span class="es">Iniciativas clave que llevé adelante en cada empresa.</span><span class="en">Key initiatives I drove at each company.</span></p>
+        </div>
+        <div class="arrows">
+          <button class="arrow" id="prev" type="button" aria-label="Anterior" data-aria-es="Anterior" data-aria-en="Previous"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M13 8H3M7 4L3 8l4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button class="arrow" id="next" type="button" aria-label="Siguiente" data-aria-es="Siguiente" data-aria-en="Next"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+      </div>
+      <div class="cards" id="cards" tabindex="0" role="region" aria-label="Iniciativas" data-aria-es="Iniciativas" data-aria-en="Initiatives"></div>
+    </div>
+  </section>
+
+  <section class="block" id="toolkit">
+    <div class="wrap">
+      <div class="head">
+        <span class="pill"><span class="es">16 herramientas</span><span class="en">16 tools</span></span>
+        <h2><span class="es">Herramientas</span><span class="en">Toolkit</span></h2>
+      </div>
+      <div class="bento">
+        <div class="tile s7" style="background:var(--p-blue)">
+          <h3><span class="es">Datos y BI</span><span class="en">Data &amp; BI</span></h3>
+          <p class="sub"><span class="es">Tableros, métricas y KRs, con datos integrados mediante ETL con Pandas.</span><span class="en">Dashboards, metrics and KRs, with data integrated through ETL using Pandas.</span></p>
+          <ul class="chips"><li>Power BI</li><li>SQL</li><li>NoSQL</li><li>Snowflake</li><li>Athena</li><li>QuickSight</li><li>Datadog</li></ul>
+        </div>
+        <div class="tile surface s5">
+          <h3><span class="es">Producto y gestión</span><span class="en">Product &amp; delivery</span></h3>
+          <p class="sub"><span class="es">Roadmap, backlog, PRDs, journeys y medición de eventos.</span><span class="en">Roadmap, backlog, PRDs, journeys and event tracking.</span></p>
+          <ul class="chips"><li>Jira</li><li>Confluence</li><li>Figma</li><li>Amplitude</li><li>Braze</li></ul>
+        </div>
+        <div class="tile feat s12">
+          <h3><span class="es">Código e IA</span><span class="en">Code &amp; AI</span></h3>
+          <p class="sub"><span class="es">Automatización de procesos y reportes, y PRDs armados con inteligencia artificial.</span><span class="en">Process and report automation, and PRDs drafted with artificial intelligence.</span></p>
+          <ul class="chips"><li>Python</li><li>JavaScript</li><li>Cursor</li><li>Claude Code</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="education">
+    <div class="wrap">
+      <div class="head">
+        <span class="pill"><span class="es">Formación y certificaciones</span><span class="en">Education &amp; certifications</span></span>
+        <h2><span class="es">Formación</span><span class="en">Education</span></h2>
+      </div>
+      <div class="bento">
+        <div class="tile surface s4">
+          <span class="years">2020 – 2025</span>
+          <h3><span class="es">Ingeniería en Informática</span><span class="en">Computer Engineer</span></h3>
+          <p class="sub">Universidad Argentina de la Empresa</p>
+        </div>
+        <div class="tile s4" style="background:var(--p-green)">
+          <h3><span class="es">Certificaciones</span><span class="en">Certifications</span></h3>
+          <ul class="certs">
+            <li><span class="years">2025</span><span><b>Project Management</b></span></li>
+            <li><span class="years">2025</span><span><b>Capacity Building</b></span></li>
+            <li><span class="years">2024</span><span><b><span class="es">Curso de UX/UI</span><span class="en">UX/UI course</span></b><small>Coderhouse</small></span></li>
+            <li><span class="years">2023</span><span><b><span class="es">Curso de JavaScript</span><span class="en">JavaScript course</span></b><small>Coderhouse</small></span></li>
+          </ul>
+        </div>
+        <div class="tile s4" style="background:var(--p-peach)">
+          <h3><span class="es">Idiomas</span><span class="en">Languages</span></h3>
+          <div class="lang-row">
+            <b><span class="es">Inglés</span><span class="en">English</span></b>
+            <p class="sub"><span class="es">Escrito y oral avanzado</span><span class="en">Advanced written and spoken</span></p>
+            <div class="lvl" role="img" aria-label="C1"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><span>C1</span></div>
+          </div>
+          <div class="lang-row">
+            <b><span class="es">Español</span><span class="en">Spanish</span></b>
+            <p class="sub"><span class="es">Nativo</span><span class="en">Native</span></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <div class="head">
+        <h2><span class="es">Hablemos de producto.</span><span class="en">Let's talk product.</span></h2>
+        <p><span class="es">¿Tenés un proyecto de producto en mente? Escribime.</span><span class="en">Have a product project in mind? Get in touch.</span></p>
+      </div>
+      <div class="c-grid">
+        <div class="c-card">
+          <span class="lbl">Email</span>
+          <a class="val" id="v-mail" href="mailto:agusbelopez17@gmail.com">agusbelopez17@gmail.com</a>
+          <button class="copy" type="button" data-copy="agusbelopez17@gmail.com" data-target="v-mail"><span class="es">Copiar</span><span class="en">Copy</span></button>
+        </div>
+        <div class="c-card">
+          <span class="lbl"><span class="es">Teléfono</span><span class="en">Phone</span></span>
+          <span class="val" id="v-tel">+54 9 11 6142 4810</span>
+          <button class="copy" type="button" data-copy="+54 9 11 6142 4810" data-target="v-tel"><span class="es">Copiar</span><span class="en">Copy</span></button>
+        </div>
+        <div class="c-card">
+          <span class="lbl"><span class="es">Ubicación</span><span class="en">Location</span></span>
+          <span class="val">Floresta, CABA<br>Argentina</span>
+        </div>
+      </div>
+      <div class="foot">
+        <span>Agustina Lopez</span>
+        <span>Product Analyst &amp; Product Owner</span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  // Logos oficiales: pegar cada imagen como data URI (data:image/png;base64,...).
+  // Si queda vacío, se muestra el nombre de la empresa en texto.
+  var LOGOS = { cirion: "", mercedes: "", naranjax: "", ueno: "" };
+
+  // Capturas de cada iniciativa: pegar como data URI.
+  // Si queda vacío, se muestra un marco de celular genérico.
+  var IMAGES = { circuit: "", braze: "", existing: "", bcra: "", email: "" };
+
+  var CO = {
+    cirion:   { name: "Cirion Technologies", ini: "CT", tone: "green", flags: "🇺🇸",
+      where: { es: "Estados Unidos", en: "United States" },
+      span: { es: "2022 – 2023", en: "2022 – 2023" } },
+    mercedes: { name: "Mercedes-Benz Camiones y Buses", ini: "MB", tone: "blue", flags: "🇦🇷 🇧🇷",
+      where: { es: "Argentina y Brasil", en: "Argentina & Brazil" },
+      span: { es: "2023 – 2024", en: "2023 – 2024" } },
+    naranjax: { name: "NaranjaX", ini: "NX", tone: "peach", flags: "🇲🇽 🇦🇷",
+      where: { es: "México y Argentina", en: "Mexico & Argentina" },
+      span: { es: "2024 – 2026", en: "2024 – 2026" } },
+    ueno:     { name: "ueno bank", ini: "ue", tone: "lilac", flags: "🇵🇾",
+      where: { es: "Paraguay", en: "Paraguay" },
+      span: { es: "2026 – hoy", en: "2026 – present" } }
+  };
+
+  var ROLES = [
+    { co: "ueno", current: true,
+      when: { es: "Mayo 2026 – En curso", en: "May 2026 – Present" },
+      steps: [
+        { title: { es: "Product Analyst SSR · QR, NFC & Checkout", en: "Product Analyst SSR · QR, NFC & Checkout" },
+          bullets: [
+            { es: "Lideré la planificación del quarter y el roadmap del producto, gestionando la priorización del backlog técnico y de negocio en cada sprint para maximizar la entrega de valor.",
+              en: "Led quarterly planning and the product roadmap, managing technical and business backlog prioritization in each sprint to maximize value delivery." },
+            { es: "Desarrollé e implementé journeys automatizados en Braze para impulsar la adopción de pagos a través de NFC.",
+              en: "Developed and implemented automated journeys in Braze to drive NFC payment adoption." },
+            { es: "Realicé el seguimiento de KRs y presenté resultados y métricas de negocio mensuales.",
+              en: "Tracked Key Results (KRs) and presented monthly results and business metrics." },
+            { es: "Armé PRDs con inteligencia artificial para agilizar la definición de requerimientos y definir el diseño funcional de las soluciones.",
+              en: "Drafted PRDs using Artificial Intelligence to streamline requirements definition and establish the functional design of solutions." }
+          ] }
+      ] },
+    { co: "naranjax",
+      when: { es: "Agosto 2024 – Mayo 2026", en: "Aug 2024 – May 2026" },
+      steps: [
+        { title: { es: "Product Analyst SSR · KYC", en: "Product Analyst SSR · KYC" },
+          when: { es: "Mayo 2025 – Mayo 2026", en: "May 2025 – May 2026" },
+          bullets: [
+            { es: "Desarrollé análisis de datos y creé tableros en Power BI para monitorear métricas y KRs, agilizando la detección de anomalías y la toma de decisiones sobre el producto.",
+              en: "Conducted data analysis and built Power BI dashboards to monitor metrics and KRs, streamlining anomaly detection and product decision-making." },
+            { es: "Desarrollé las guías de medición de eventos y su puesta en producción para analizar el comportamiento del usuario, logrando identificar puntos de fricción y oportunidades de mejora.",
+              en: "Developed event tracking guidelines and managed their production deployment to analyze user behavior, identifying friction points and opportunities for improvement." },
+            { es: "Colaboré en las etapas de Discovery y Delivery, alineando el desarrollo con el plan de Go-to-Market para asegurar lanzamientos a producción sin fricciones.",
+              en: "Collaborated across the Discovery and Delivery phases, aligning development with the Go-to-Market plan to ensure seamless production launches." }
+          ] },
+        { title: { es: "Product Analyst · Login & Signup", en: "Product Analyst · Login & Signup" },
+          when: { es: "Agosto 2024 – Abril 2025", en: "Aug 2024 – Apr 2025" },
+          bullets: [
+            { es: "Formé parte del programa “Talento Flux”, orientado a fortalecer habilidades de liderazgo y soft skills.",
+              en: "Participated in the “Talento Flux” program, focused on strengthening leadership and soft skills." },
+            { es: "Realicé análisis de datos y obtuve insights que guiaron la priorización y definición de nuevas funcionalidades.",
+              en: "Conducted data analysis and gathered insights that guided the prioritization and definition of new features." },
+            { es: "Participé en el entendimiento de problemáticas, benchmark, espacios de diseño y refinamiento de flujos junto al equipo de UX e IT.",
+              en: "Participated in problem discovery, benchmarking, design sessions, and flow refinement alongside the UX and IT teams." },
+            { es: "Colaboré en la planificación de sprints, creando historias de usuario y épicas alineadas a los objetivos del producto.",
+              en: "Collaborated in sprint planning, creating user stories and epics aligned with product objectives." }
+          ] }
+      ] },
+    { co: "mercedes",
+      when: { es: "Julio 2023 – Agosto 2024", en: "Jul 2023 – Aug 2024" },
+      steps: [
+        { title: { es: "Pasante en compras indirectas", en: "Indirect Procurement Intern" },
+          bullets: [
+            { es: "Colaboré en la implementación de un sistema de gestión de contratos, detectando bugs y casos de uso no contemplados para optimizar la experiencia del usuario.",
+              en: "Collaborated on the implementation of a contract management system, identifying bugs and unforeseen use cases to optimize the user experience." },
+            { es: "Desarrollé dashboards en Power BI para facilitar la toma de decisiones.",
+              en: "Developed Power BI dashboards to facilitate decision-making." },
+            { es: "Documenté y estandaricé procesos internos para mejorar la eficiencia operativa.",
+              en: "Documented and standardized internal processes to improve operational efficiency." }
+          ] }
+      ] },
+    { co: "cirion",
+      when: { es: "Junio 2022 – Junio 2023", en: "Jun 2022 – Jun 2023" },
+      steps: [
+        { title: { es: "Pasante en análisis de datos", en: "Data Analyst Intern" },
+          bullets: [
+            { es: "Desarrollé dashboards en Power BI para reportes estratégicos al C-Level, integrando datos mediante procesos ETL con la librería Pandas.",
+              en: "Developed Power BI dashboards for strategic C-level reporting, integrating data through ETL processes using the Pandas library." },
+            { es: "Automaticé procesos y reportes diarios en Excel.",
+              en: "Automated daily processes and reports in Excel." }
+          ] }
+      ] }
+  ];
+
+  var INITS = [
+    { img: "circuit", co: "ueno", tone: "blue", tag: "QR PIX · QR PY",
+      title: { es: "Circuit breaker para pagos con QR PIX y PY", en: "Circuit breaker for QR PIX and PY payments" },
+      problem: { es: "Cuando un proveedor de pagos tenía una caída, los usuarios seguían intentando pagar con QR sin posibilidad de completar el pago.",
+                 en: "When a payment provider went down, users kept trying to pay with QR with no chance of completing the payment." },
+      solution: { es: "Implementé un circuit breaker: al superar un umbral de pagos rechazados por problemas con proveedores, mostramos una pantalla que evita que el usuario intente pagar sabiendo que no va a poder hacerlo.",
+                  en: "Implemented a circuit breaker: once payments rejected because of provider issues pass a threshold, we show a screen that stops users from trying to pay when it is bound to fail." } },
+    { img: "braze", co: "ueno", tone: "lilac", tag: "Braze · Checkout",
+      title: { es: "Campañas en Braze para impulsar BNPL", en: "Braze campaigns to drive BNPL" },
+      problem: { es: "Había que impulsar el uso de medios de pago en el checkout, como BNPL (Buy Now Pay Later), entendiendo el contexto de Paraguay.",
+                 en: "We needed to drive the use of checkout payment methods such as BNPL (Buy Now Pay Later), taking the Paraguayan context into account." },
+      solution: { es: "Pensé y envié campañas en Braze adaptadas al contexto de Paraguay para incentivar el uso de estos medios de pago en el checkout.",
+                  en: "Designed and sent Braze campaigns tailored to the Paraguayan context to encourage the use of these payment methods at checkout." } },
+    { img: "existing", co: "naranjax", tone: "peach", tag: "Login &amp; Signup",
+      title: { es: "Cuenta existente detectada en el onboarding", en: "Existing account detected during onboarding" },
+      problem: { es: "Usuarios que ya tenían una cuenta recorrían todo el onboarding y terminaban abandonando el flujo (drop off).",
+                 en: "Users who already had an account went through the whole onboarding and ended up dropping off." },
+      solution: { es: "Al reconocer que el usuario ya tiene cuenta, le damos la opción de cambiar el email o mantener el anterior y acceder a la cuenta creada antes, reduciendo el drop off del flujo.",
+                  en: "When we detect the user already has an account, we let them change their email or keep the previous one and access the account they created before, reducing drop off in the flow." } },
+    { img: "bcra", co: "naranjax", tone: "pink", tag: "KYC",
+      title: { es: "Cumplimiento de la normativa del BCRA para PEP, FATCA y sujeto obligado", en: "BCRA compliance for PEP, FATCA and obliged-entity users" },
+      problem: { es: "No se cumplía con la normativa del BCRA: solo se preguntaba si el usuario era PEP, FATCA o sujeto obligado y se lo dejaba continuar, sin pedir información adicional.",
+                 en: "BCRA regulations were not being met: users were only asked whether they were PEP, FATCA or an obliged entity and were allowed to continue, with no additional information requested." },
+      solution: { es: "Implementé un flujo para validar la información de usuarios PEP, FATCA o sujeto obligado, cumpliendo con la normativa del BCRA.",
+                  en: "Implemented a flow to validate information for PEP, FATCA or obliged-entity users, meeting BCRA regulations." } },
+    { img: "email", co: "naranjax", tone: "green", tag: "Login &amp; Signup",
+      title: { es: "Cambio y recupero de email con 2FA", en: "Email change and recovery with 2FA" },
+      problem: { es: "El usuario no sabía con qué email había creado su cuenta y no podía cambiar su email ni su contraseña si no tenía acceso al email asociado.",
+                 en: "Users did not know which email their account was created with and could not change their email or password without access to the associated email." },
+      solution: { es: "Validando su identidad con 2FA, el usuario puede cambiar su email o recordarlo para volver a ingresar a su cuenta.",
+                  en: "After verifying their identity with 2FA, users can change their email or look it up to log back in to their account." } }
+  ];
+
+  function L(o) { return '<span class="es">' + o.es + '</span><span class="en">' + o.en + '</span>'; }
+  function esc(s) { return String(s).replace(/"/g, "&quot;"); }
+
+  function mark(k) {
+    var c = CO[k];
+    return LOGOS[k]
+      ? '<img class="co-logo" src="' + esc(LOGOS[k]) + '" alt="' + esc(c.name) + '">'
+      : '<span class="wordmark">' + c.name + '</span>';
+  }
+  function badge(k) {
+    var c = CO[k];
+    return LOGOS[k]
+      ? '<span class="badge"><img src="' + esc(LOGOS[k]) + '" alt=""></span>'
+      : '<span class="badge tone-' + c.tone + '" aria-hidden="true">' + c.ini + '</span>';
+  }
+
+  // companies, oldest first
+  document.getElementById("co-grid").innerHTML = ["cirion", "mercedes", "naranjax", "ueno"].map(function (k) {
+    return '<div class="co-cell">' + mark(k) + '<p class="meta">' + L(CO[k].span) + '</p></div>';
+  }).join("");
+
+  // experience
+  function stepHTML(s, r, multi) {
+    return '<div class="step"><div class="role-top"><h3>' + L(s.title) + '</h3>' +
+      (r.current ? '<span class="now">' + L({ es: "Actual", en: "Current" }) + '</span>' : "") + '</div>' +
+      (multi ? '<p class="meta when">' + L(s.when) + '</p>' : "") +
+      '<ul>' + s.bullets.map(function (b) { return '<li>' + L(b) + '</li>'; }).join("") + '</ul></div>';
+  }
+  document.getElementById("roles").innerHTML = ROLES.map(function (r) {
+    var c = CO[r.co], multi = r.steps.length > 1;
+    var promo = '<div class="promo"><span>' + L({ es: "↑ Ascenso", en: "↑ Promotion" }) + '</span></div>';
+    return '<article class="role' + (r.current ? " current" : "") + '">' +
+      '<div class="role-side">' + badge(r.co) +
+        '<div><p class="co-name">' + c.name + '</p>' +
+        '<p class="meta"><span class="flags" aria-hidden="true">' + c.flags + '</span>' + L(c.where) + '</p>' +
+        '<p class="meta when">' + L(r.when) + '</p></div></div>' +
+      '<div class="role-main">' +
+        r.steps.map(function (s) { return stepHTML(s, r, multi); }).join(promo) +
+      '</div></article>';
+  }).join("");
+
+  // initiatives
+  function shot(i) {
+    var src = IMAGES[i.img];
+    return '<div class="shot tone-' + i.tone + '">' + (src
+      ? '<img src="' + esc(src) + '" alt="' + esc(i.title.es) + '">'
+      : '<div class="phone" aria-hidden="true"><i></i><i></i><i class="short"></i><b></b></div>') + '</div>';
+  }
+  document.getElementById("cards").innerHTML = INITS.map(function (i) {
+    var c = CO[i.co];
+    return '<article class="init">' + shot(i) +
+      '<div class="init-body">' +
+        '<div class="init-meta"><span class="co-chip">' + badge(i.co) + c.name + '</span><span class="tag">' + i.tag + '</span></div>' +
+        '<h3>' + L(i.title) + '</h3>' +
+        '<div class="ps"><p class="lbl">' + L({ es: "Problema", en: "Problem" }) + '</p><p>' + L(i.problem) + '</p></div>' +
+        '<div class="ps sol"><p class="lbl">' + L({ es: "Solución", en: "Solution" }) + '</p><p>' + L(i.solution) + '</p></div>' +
+      '</div></article>';
+  }).join("");
+
+  var cards = document.getElementById("cards");
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function slide(dir) {
+    var c = cards.querySelector(".init");
+    var step = (c ? c.getBoundingClientRect().width : 320) + 16;
+    cards.scrollTo({ left: cards.scrollLeft + dir * step, behavior: reduce ? "auto" : "smooth" });
+  }
+  document.getElementById("prev").addEventListener("click", function () { slide(-1); });
+  document.getElementById("next").addEventListener("click", function () { slide(1); });
+  cards.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowRight") { e.preventDefault(); slide(1); }
+    else if (e.key === "ArrowLeft") { e.preventDefault(); slide(-1); }
+  });
+
+  // ticker: duplicate the list so the loop is seamless
+  var ul = document.querySelector(".track ul");
+  var dup = ul.cloneNode(true);
+  dup.classList.add("dup");
+  dup.setAttribute("aria-hidden", "true");
+  ul.after(dup);
+
+  // language toggle (Spanish by default)
+  var root = document.documentElement;
+  var btns = Array.prototype.slice.call(document.querySelectorAll(".lang button"));
+  var labelled = Array.prototype.slice.call(document.querySelectorAll("[data-aria-es]"));
+  function setLang(l) {
+    root.setAttribute("data-lang", l);
+    root.lang = l;
+    btns.forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-l") === l)); });
+    labelled.forEach(function (e) { e.setAttribute("aria-label", e.getAttribute("data-aria-" + l)); });
+  }
+  btns.forEach(function (b) { b.addEventListener("click", function () { setLang(b.getAttribute("data-l")); }); });
+  setLang("es");
+
+  // copy buttons
+  var toast = document.getElementById("toast"), tt;
+  function say(es, en) {
+    toast.textContent = root.getAttribute("data-lang") === "en" ? en : es;
+    toast.classList.add("show");
+    clearTimeout(tt);
+    tt = setTimeout(function () { toast.classList.remove("show"); }, 2200);
+  }
+  Array.prototype.forEach.call(document.querySelectorAll("[data-copy]"), function (b) {
+    b.addEventListener("click", function () {
+      var text = b.getAttribute("data-copy");
+      function fallback() {
+        var el = document.getElementById(b.getAttribute("data-target"));
+        if (el) {
+          var r = document.createRange(); r.selectNodeContents(el);
+          var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+        }
+        say("Seleccionado, copialo con Ctrl/Cmd + C", "Selected, copy it with Ctrl/Cmd + C");
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { say("Copiado", "Copied"); }, fallback);
+      } else { fallback(); }
+    });
+  });
+})();
+</script>
+
+</body></html>
