@@ -222,7 +222,7 @@ h2{margin:0;font:800 clamp(2rem,5vw,3.4rem)/1.04 var(--font-display);letter-spac
 .arrows{display:flex;gap:8px}
 .arrow{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;border:1px solid var(--line-strong);background:transparent;color:var(--fg);cursor:pointer}
 .arrow:hover{background:var(--ink);color:var(--on-ink)}
-.cards{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:14px;scrollbar-width:thin}
+.cards{display:flex;gap:16px;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;touch-action:pan-x pan-y;scroll-snap-type:x mandatory;padding-bottom:14px;scrollbar-width:thin}
 .init{flex:0 0 min(88%,400px);min-width:0;scroll-snap-align:start;display:flex;flex-direction:column;gap:20px;padding:14px 14px 26px;border-radius:28px;background:var(--surface);border:1px solid var(--line)}
 .shot{display:grid;place-items:center;height:272px;padding:20px;border-radius:22px;overflow:hidden;color:var(--fg)}
 .shot{position:relative;height:360px;padding:22px 20px 0;align-items:end;overflow:hidden}
@@ -386,6 +386,9 @@ h2{margin:0;font:800 clamp(2rem,5vw,3.4rem)/1.04 var(--font-display);letter-spac
   .co-cell:nth-child(-n+2){border-bottom:1px solid var(--line)}
 }
 @media (max-width:620px){
+  .cards{scroll-snap-type:x proximity}
+  .shot{height:280px}
+  .shot .ph{width:clamp(130px,40%,160px)}
   .pcard{--w:clamp(132px,40vw,180px)}
   .orbit{height:clamp(270px,72vw,330px)}
 }
